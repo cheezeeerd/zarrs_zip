@@ -74,6 +74,8 @@ impl<TStorage: ?Sized + ReadableStorageTraits> ZipStorageAdapter<TStorage> {
             }
         }
         sorted_entries.sort_by(|a, b| a.as_str().cmp(b.as_str()));
+        // A ZIP can contain multiple revisions of the same key.
+        sorted_entries.dedup();
 
         Ok(Self {
             size,
